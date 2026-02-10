@@ -20,6 +20,8 @@ import { getRandomIndex } from "@/lib/utils";
 import { IconType } from "react-icons";
 import { Button } from "@/components/ui/button";
 import confetti from "canvas-confetti";
+import { useRouter } from "next/navigation";
+import { BiSolidLeftArrow } from "react-icons/bi";
 
 type Choice = {
   value: string;
@@ -68,6 +70,8 @@ function Page() {
   const [computerScore, setComputerScore] = useState(0);
   const [displayWinner, setDisplayWinner] = useState<string | null>(null);
 
+  const router = useRouter();
+
   // TO fire a confetti
   const fireConfetti = () => {
     confetti({
@@ -108,7 +112,12 @@ function Page() {
   };
 
   return (
-    <div className="max-w-xl h-screen mx-2 sm:mx-auto flex justify-center items-center relative">
+    <div className="max-w-xl h-screen mx-2 sm:mx-auto flex flex-col justify-center gap-6 relative">
+      {/* Back Button */}
+      <Button onClick={() => router.back()} className="self-start">
+        <BiSolidLeftArrow />
+        Back
+      </Button>
       {/* Header */}
       <Card className="w-full overflow-hidden pt-0 gap-8">
         <CardHeader className="py-4 bg-secondary">
@@ -154,7 +163,11 @@ function Page() {
 
         {/* Winner Display and Reset button */}
         <CardFooter className="flex flex-col gap-2.5">
-          <span className="font-bold text-2xl">{displayWinner}</span>
+          <span
+            className={`${displayWinner === "It's a Tie" ? "text-black-500" : displayWinner === "You Won!" ? "text-green-500" : "text-red-500"} font-bold text-2xl`}
+          >
+            {displayWinner}
+          </span>
           <Button onClick={reset}>
             <RefreshCcw />
           </Button>
