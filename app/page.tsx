@@ -11,6 +11,9 @@ export default function Home() {
         <Button onClick={() => router.push("/spock-rock-game")}>
           Spock rock Game
         </Button>
+        <Button onClick={() => router.push("/custom-count-down")}>
+          Custom Count Down
+        </Button>
       </main>
     </div>
   );
