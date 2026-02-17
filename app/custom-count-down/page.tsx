@@ -7,12 +7,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { BiSolidLeftArrow } from "react-icons/bi";
 
 function Page() {
   const router = useRouter();
+  const titleRef = useRef<HTMLInputElement>(null);
+  const [date, setDate] = useState<Date>();
+
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log(titleRef?.current?.value, date);
+  };
 
   return (
     <div className="max-w-xl h-screen mx-2 sm:mx-auto flex flex-col justify-center gap-6 relative">
@@ -30,12 +39,20 @@ function Page() {
         </CardHeader>
 
         {/* Form */}
-        <CardContent className="mt-5 sm:px-10">
-          <form action="">
+        <CardContent className="mt-2 sm:px-10">
+          <form
+            onSubmit={(e) => handleSubmit(e)}
+            className="flex flex-col gap-2"
+          >
             <label htmlFor="title">Title</label>
-            <Input id="title" />
-            <label htmlFor="date-picker">Date</label>
-            {/* < */}
+            <Input ref={titleRef} id="title" />
+            <label htmlFor="date-picker" className="w-full block">
+              Date
+            </label>
+            <DatePicker date={date} setDate={setDate} />
+            <Button type="submit" className="w-full mt-3">
+              Submit
+            </Button>
           </form>
         </CardContent>
 

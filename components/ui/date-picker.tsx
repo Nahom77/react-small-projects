@@ -13,19 +13,24 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-export function DatePicker() {
-  const [date, setDate] = React.useState<Date>();
+interface Props {
+  date?: Date;
+  setDate: (value: Date | undefined) => void;
+}
+
+export function DatePicker({ date, setDate }: Props) {
+  // const [date, setDate] = React.useState<Date>();
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild className="w-full">
         <Button
           variant="outline"
           data-empty={!date}
-          className="w-70 justify-start font-normal data-[empty=true]:text-muted-foreground text-left"
+          className="w-full justify-start font-normal data-[empty=true]:text-muted-foreground text-left"
         >
           <CalendarIcon />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          {date ? format(date, "dd,MM,yyyy") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
