@@ -68,33 +68,62 @@ function Page() {
       <Card className="w-full overflow-hidden pt-0 gap-8">
         <CardHeader className="py-4 bg-secondary">
           <CardTitle className="font-bold text-2xl text-center">
-            Create Custom Count Down
+            {selectedDate ? title : "Create Custom Count Down"}
           </CardTitle>
         </CardHeader>
 
         {/* Form */}
         <CardContent className="mt-2 sm:px-10">
-          <form
-            onSubmit={(e) => handleSubmit(e)}
-            className="flex flex-col gap-2"
-          >
-            <label htmlFor="title">Title</label>
-            <Input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              id="title"
-            />
-            <label className="w-full block">Date</label>
-            <DatePicker date={date} setDate={setDate} />
-
-            <Button
-              type="submit"
-              disabled={!date || !title}
-              className="w-full mt-3"
+          {!selectedDate ? (
+            <form
+              onSubmit={(e) => handleSubmit(e)}
+              className="flex flex-col gap-2"
             >
-              Submit
-            </Button>
-          </form>
+              <label htmlFor="title">Title</label>
+              <Input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                id="title"
+              />
+              <label className="w-full block">Date</label>
+              <DatePicker date={date} setDate={setDate} />
+
+              <Button
+                type="submit"
+                disabled={!date || !title}
+                className="w-full mt-3"
+              >
+                Submit
+              </Button>
+            </form>
+          ) : (
+            <div className="flex justify-between">
+              <div className="flex flex-col gap-2">
+                <h2 className="font-bold text-3xl sm:text-6xl text-center">
+                  {dayCount}
+                </h2>
+                <h3 className="font-bold text-sm sm:text-2xl">DAYS</h3>
+              </div>
+              <div className="flex flex-col gap-2">
+                <h2 className="font-bold text-3xl sm:text-6xl text-center">
+                  {hourCount}
+                </h2>
+                <h3 className="font-bold text-sm sm:text-2xl">HOURS</h3>
+              </div>
+              <div className="flex flex-col gap-2">
+                <h2 className="font-bold text-3xl sm:text-6xl text-center">
+                  {minuteCount}
+                </h2>
+                <h3 className="font-bold text-sm sm:text-2xl">MINUTES</h3>
+              </div>
+              <div className="flex flex-col gap-2">
+                <h2 className="font-bold text-3xl sm:text-6xl text-center">
+                  {secondCount}
+                </h2>
+                <h3 className="font-bold text-sm sm:text-2xl">SECONDS</h3>
+              </div>
+            </div>
+          )}
         </CardContent>
 
         {/* Winner Display and Reset button */}
