@@ -50,6 +50,7 @@ function Page() {
               Date
             </label>
             <DatePicker date={date} setDate={setDate} />
+
             <Button type="submit" className="w-full mt-3">
               Submit
             </Button>
