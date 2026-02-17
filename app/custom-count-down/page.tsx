@@ -10,17 +10,51 @@ import {
 import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { BiSolidLeftArrow } from "react-icons/bi";
+
+const second = 1000;
+const minute = second * 60;
+const hour = minute * 60;
+const day = hour * 24;
+
+let timeLeft = 0;
+let selectedDate = 0;
 
 function Page() {
   const router = useRouter();
-  const titleRef = useRef<HTMLInputElement>(null);
+  const [title, setTitle] = useState("");
   const [date, setDate] = useState<Date>();
+  // const [selectedDate, setSelectedDate] = useState(0);
+
+  // const [timeLeft, setTimeLeft] = useState(0);
+
+  const [dayCount, setDayCount] = useState(0);
+  const [hourCount, setHourCount] = useState(0);
+  const [minuteCount, setMinuteCount] = useState(0);
+  const [secondCount, setSecondCount] = useState(0);
+
+  useEffect(() => {
+    if (selectedDate)
+      console.log(secondCount, minuteCount, hourCount, dayCount);
+  }, [secondCount, minuteCount, hourCount, dayCount]);
+
+  useEffect(() => {
+    setInterval(() => {
+      const today = new Date().getTime();
+      timeLeft = selectedDate - today;
+      setSecondCount(Math.floor((timeLeft % minute) / second));
+      setMinuteCount(Math.floor((timeLeft % hour) / minute));
+      setHourCount(Math.floor((timeLeft % day) / hour));
+      setDayCount(Math.floor(timeLeft / day));
+
+      // console.log(secondCount);
+    }, 1000);
+  }, [setSecondCount, date]);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(titleRef?.current?.value, date);
+    selectedDate = Number(date?.getTime());
   };
 
   return (
@@ -45,13 +79,19 @@ function Page() {
             className="flex flex-col gap-2"
           >
             <label htmlFor="title">Title</label>
-            <Input ref={titleRef} id="title" />
-            <label htmlFor="date-picker" className="w-full block">
-              Date
-            </label>
+            <Input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              id="title"
+            />
+            <label className="w-full block">Date</label>
             <DatePicker date={date} setDate={setDate} />
 
-            <Button type="submit" className="w-full mt-3">
+            <Button
+              type="submit"
+              disabled={!date || !title}
+              className="w-full mt-3"
+            >
               Submit
             </Button>
           </form>
