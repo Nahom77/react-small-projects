@@ -34,9 +34,8 @@ function Page() {
   const [secondCount, setSecondCount] = useState(0);
 
   useEffect(() => {
-    if (selectedDate)
-      console.log(secondCount, minuteCount, hourCount, dayCount);
-  }, [secondCount, minuteCount, hourCount, dayCount, selectedDate]);
+    console.log(selectedDate, dayCount);
+  }, [selectedDate, dayCount]);
 
   // To set the counter at each second
   useEffect(() => {
@@ -47,6 +46,7 @@ function Page() {
       const difference = selectedDate - now;
 
       setTimeLeft(difference);
+      console.log("difference - ", difference);
 
       if (difference <= 0) {
         clearInterval(countDown);
@@ -60,6 +60,8 @@ function Page() {
     }, 1000);
 
     // console.log(timeLeft);
+
+    return () => clearInterval(countDown);
   }, [selectedDate]);
 
   // to submit the selected Date
@@ -73,7 +75,7 @@ function Page() {
   // Reset the count down
   const handleReset = () => {
     setSelectedDate(null);
-    // timeLeft = 0;
+    setTimeLeft(null);
 
     setTitle("");
     setDate(undefined);
@@ -91,6 +93,7 @@ function Page() {
         <BiSolidLeftArrow />
         Back
       </Button>
+
       {/* Header */}
       <Card className="w-full overflow-hidden pt-0 gap-8">
         <CardHeader className="py-4 bg-secondary">
@@ -124,9 +127,11 @@ function Page() {
               </Button>
             </form>
           ) : timeLeft !== null && timeLeft < 0 ? (
-            <div className="flex flex-col gap-4">
-              <h1 className="font-bold text-4xl">Count down Complete</h1>
-              <h1 className="font-bold text-3xl">
+            <div className="flex flex-col gap-7">
+              <h1 className="font-bold text-green-500 text-4xl text-center">
+                Count down Complete
+              </h1>
+              <h1 className="font-bold text-3xl text-center">
                 {title} finished on {new Date().toISOString().split("T")[0]}
               </h1>
               <Button onClick={handleReset} className="">
@@ -167,9 +172,6 @@ function Page() {
             </div>
           )}
         </CardContent>
-
-        {/* Winner Display and Reset button */}
-        <CardFooter className="flex flex-col gap-2.5"></CardFooter>
       </Card>
     </div>
   );
