@@ -1,12 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
@@ -17,9 +11,6 @@ const second = 1000;
 const minute = second * 60;
 const hour = minute * 60;
 const day = hour * 24;
-
-// let timeLeft = 0;
-// let selectedDate = 0;
 
 function Page() {
   const router = useRouter();
@@ -59,8 +50,6 @@ function Page() {
       setDayCount(Math.floor(difference / day));
     }, 1000);
 
-    // console.log(timeLeft);
-
     return () => clearInterval(countDown);
   }, [selectedDate]);
 
@@ -68,7 +57,6 @@ function Page() {
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!date) return;
-    // selectedDate = Number(date?.getTime());
     setSelectedDate(date?.getTime());
   };
 
